@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>歌词打印 - {{.SongData.Title}}</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            width: 210mm;
+            margin: 15mm;
+        }
+		h1, p.artist {
+			text-align: center;
+		}
+        .lyrics-container {
+            /* This container's only job is to center its child. */
+            display: flex;
+            justify-content: center;
+        }
+        .lyrics-text {
+            /* This container holds the text and handles alignment and columns. */
+            white-space: pre-wrap;
+            font-size: 14pt;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .two-column {
+            column-count: 2;
+            column-gap: 15mm;
+        }
+        @media print {
+            body {
+                margin: 5mm;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>{{.SongData.Title}}</h1>
+    {{if and .SongData.Artist (ne .SongData.Artist "未知歌手")}}<p class="artist">歌手: {{.SongData.Artist}}</p>{{end}}
+    <hr>
+    <div class="lyrics-container"><div class="lyrics-text {{.ColumnClass}}">{{.SongData.Lyrics}}</div></div>
+</body>
+</html>

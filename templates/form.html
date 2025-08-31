@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>歌词打印 - 输入</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; margin: 2em; background-color: #f8f9fa; color: #212529; }
+        .container { max-width: 800px; margin: 0 auto; background-color: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #343a40; }
+        label { display: block; margin-top: 1em; font-weight: bold; }
+        input[type="text"], textarea { width: 100%; padding: 0.8em; margin-top: 0.5em; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        textarea { height: 300px; resize: vertical; }
+        .button-container { text-align: center; margin-top: 2em; }
+        button { background-color: #007bff; color: white; padding: 0.8em 1.5em; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; transition: background-color 0.2s; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>歌词打印服务</h1>
+        <form action="/print" method="post" target="_blank">
+            <label for="title">歌曲名:</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="artist">歌手 (留空或填写“未知歌手”将在预览中隐藏):</label>
+            <input type="text" id="artist" name="artist">
+
+            <label for="lyrics">歌词:</label>
+            <textarea id="lyrics" name="lyrics" required></textarea>
+
+            <div class="button-container">
+                <button type="submit">生成打印预览</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
